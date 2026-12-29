@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Roda de Ritmo</title>
+<meta name="description" content="Sequenciador circular de percussão brasileira. A pessoa monta levadas de zabumba, triângulo, pandeiro e outros instrumentos em círculos, escolhe xote, forró, baião, xaxado, arrasta-pé, piseiro, samba ou pagode e ouve em loop com metrônomo. Tem páginas com o som de cada instrumento, as referências e quem fez o app. Também conhecido como rhythm circle, drum machine circular ou groovebox.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone-512.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#roda"><img src="img/logo.svg" alt="" width="44" height="44"><h1>Roda de Ritmo</h1></a>
+  <div class="topbtns">
+    <button id="undo" class="ic" data-tl="Desfazer"><svg viewBox="0 0 24 24"><path d="M9 6 4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3"/></svg></button>
+    <button id="redo" class="ic" data-tl="Refazer"><svg viewBox="0 0 24 24"><path d="m15 6 5 5-5 5M20 11H10a5 5 0 0 0 0 10h3"/></svg></button>
+    <button id="lang" class="ic" aria-label="English / Português">EN</button>
+  </div>
+</header>
+<nav class="tabs" data-tl="Páginas"><a href="#roda" data-t="Roda"></a><a href="#sons" data-t="Sons"></a><a href="#referencias" data-t="Referências"></a><a href="#sobre" data-t="Sobre"></a></nav>
+<nav class="rhythms" id="rhythms" data-tl="Ritmos"></nav>
+<main>
+  <section class="stage">
+    <div class="viewbar">
+      <div class="seg" role="group">
+        <button id="v-junto" data-t="Mesmo círculo"></button><button id="v-separado" data-t="Círculos separados"></button>
+      </div>
+      <label class="chk"><input type="checkbox" id="poly"><span data-t="Polígonos"></span></label>
+    </div>
+    <div id="circles"></div>
+    <p class="hint" data-t="Toque num ponto para trocar o som. Segure para escolher direto."></p>
+  </section>
+  <section class="panel">
+    <div class="phead"><h2 data-t="Instrumentos"></h2><button id="kit" data-t="Formação típica"></button><button id="clear" data-t="Limpar tudo"></button></div>
+    <div id="tracks"></div>
+    <button id="add" class="wide" data-t="Adicionar instrumento"></button>
+    <div class="settings">
+      <span class="sm" data-t="Andamento"></span><button id="tap2" class="sm" data-t="Marcar"></button>
+      <label for="pulses" data-t="Pulsos por volta"></label><input id="pulses" type="number" min="1" max="16" inputmode="numeric">
+      <label for="swing" data-t="Balanço"></label><span class="rng"><input id="swing" type="range" min="0" max="100"><output id="swingo"></output></span>
+      <label for="mvol" data-t="Volume do metrônomo"></label><span class="rng"><input id="mvol" type="range" min="0" max="1" step=".01"></span>
+    </div>
+    <h2 data-t="Arquivo"></h2>
+    <div class="files">
+      <button id="x-midi" data-x>MIDI</button><button id="x-wav" data-x>WAV</button><button id="x-json" data-x data-t="Salvar projeto"></button>
+      <button id="open" data-t="Abrir projeto"></button><button id="link" data-t="Copiar link"></button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+  </section>
+</main>
+<div class="page" id="p-sons" hidden></div>
+<div class="page" id="p-referencias" hidden></div>
+<div class="page" id="p-sobre" hidden></div>
+<footer class="transport">
+  <button id="play" data-tl="Tocar"><svg viewBox="0 0 24 24"><path class="pl" d="M7 4v16l13-8z"/><path class="st" d="M6 6h12v12H6z"/></svg></button>
+  <div class="tempo">
+    <button id="bdn" class="ic" data-tl="Diminuir">−</button>
+    <label><input id="bpm" type="number" min="20" max="300" inputmode="numeric" data-tl="Andamento"><small>BPM <span id="mpm"></span></small></label>
+    <button id="bup" class="ic" data-tl="Aumentar">+</button>
+  </div>
+  <button id="tap" data-t="Marcar"></button>
+  <button id="metro"><svg viewBox="0 0 24 24"><path d="M8 3h8l3 18H5zM12 17l6-11M6 15h12"/></svg><span><b data-t="Metrônomo"></b><small id="metros"></small></span></button>
+</footer>
+<div id="menu" class="menu" role="menu" hidden></div>
+<dialog id="dlg"></dialog>
+<input type="file" id="audio" accept="audio/*" hidden>
+<div id="toast" role="status"></div>
+<script src="js/data.js"></script>
+<script src="js/paginas.js"></script>
+<script src="js/synth.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
